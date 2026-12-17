@@ -26073,8 +26073,8 @@
             "name": "include_stats",
             "in": "query",
             "schema": {
-              "default": true,
               "type": "boolean",
+              "default": true,
               "title": "Include Stats"
             }
           },
@@ -26083,10 +26083,10 @@
             "name": "limit",
             "in": "query",
             "schema": {
-              "maximum": 100,
-              "default": 20,
-              "minimum": 1,
               "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
               "title": "Limit"
             }
           },
@@ -26095,9 +26095,9 @@
             "name": "offset",
             "in": "query",
             "schema": {
-              "default": 0,
-              "minimum": 0,
               "type": "integer",
+              "minimum": 0,
+              "default": 0,
               "title": "Offset"
             }
           },
@@ -26307,8 +26307,8 @@
             "name": "get_examples",
             "in": "query",
             "schema": {
-              "default": false,
               "type": "boolean",
+              "default": false,
               "title": "Get Examples"
             }
           },
@@ -26326,8 +26326,8 @@
             "name": "include_model",
             "in": "query",
             "schema": {
-              "default": false,
               "type": "boolean",
+              "default": false,
               "title": "Include Model"
             }
           },
@@ -26335,8 +26335,8 @@
             "name": "is_view",
             "in": "query",
             "schema": {
-              "default": false,
               "type": "boolean",
+              "default": false,
               "title": "Is View"
             }
           }
@@ -27400,12 +27400,12 @@
             "in": "query",
             "required": true,
             "schema": {
+              "type": "string",
               "enum": [
                 "needs_my_review",
                 "needs_others_review",
                 "archived"
               ],
-              "type": "string",
               "title": "Status"
             }
           },
@@ -27414,8 +27414,8 @@
             "name": "page_size",
             "in": "query",
             "schema": {
-              "default": 20,
               "type": "integer",
+              "default": 20,
               "title": "Page Size"
             }
           },
@@ -27433,11 +27433,11 @@
             "name": "item_type",
             "in": "query",
             "schema": {
+              "type": "string",
               "enum": [
                 "RUN",
                 "THREAD"
               ],
-              "type": "string",
               "title": "Item Type"
             }
           },
@@ -27446,12 +27446,12 @@
             "name": "direction",
             "in": "query",
             "schema": {
+              "type": "string",
               "default": "forward",
               "enum": [
                 "forward",
                 "backward"
               ],
-              "type": "string",
               "title": "Direction"
             }
           }
@@ -28582,10 +28582,10 @@
             "style": "form",
             "explode": false,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Tag Value Id"
             }
           },
@@ -28605,10 +28605,10 @@
             "style": "form",
             "explode": false,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Resource Id"
             }
           },
@@ -28635,8 +28635,8 @@
             "name": "limit",
             "in": "query",
             "schema": {
-              "default": 100,
               "type": "integer",
+              "default": 100,
               "title": "Limit"
             }
           },
@@ -28645,8 +28645,8 @@
             "name": "offset",
             "in": "query",
             "schema": {
-              "default": 0,
               "type": "integer",
+              "default": 0,
               "title": "Offset"
             }
           }
@@ -28813,10 +28813,10 @@
             "style": "form",
             "explode": false,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Evaluator Ids"
             }
           },
@@ -28947,10 +28947,10 @@
             "style": "form",
             "explode": false,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Resource Id"
             }
           },
@@ -28979,10 +28979,10 @@
             "style": "form",
             "explode": false,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Tag Value Id"
             }
           },
@@ -29330,6 +29330,16 @@
           },
           "404": {
             "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/evaluators.ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/json": {
                 "schema": {
@@ -30490,11 +30500,11 @@
             "name": "repo_type",
             "in": "query",
             "schema": {
+              "type": "string",
               "enum": [
                 "agent",
                 "skill"
               ],
-              "type": "string",
               "title": "Repo Type"
             }
           }
@@ -30570,7 +30580,7 @@
             "Bearer Auth": []
           }
         ],
-        "description": "Creates a new directory commit for an agent or skill repository by applying file/link create, update, and delete operations.",
+        "description": "Creates a new directory commit for an agent or skill repository by applying file/link create, update, and delete operations. Linked directories default to the LATEST selector; use COMMIT to pin one commit. The legacy commit_id write field is deprecated and resolves as LATEST.",
         "tags": [
           "directories"
         ],
@@ -30722,6 +30732,7 @@
             "name": "status",
             "in": "query",
             "schema": {
+              "type": "string",
               "enum": [
                 "open",
                 "fixing",
@@ -30729,7 +30740,6 @@
                 "completed",
                 "ignored"
               ],
-              "type": "string",
               "title": "Status"
             }
           },
@@ -30738,13 +30748,13 @@
             "name": "severity",
             "in": "query",
             "schema": {
+              "type": "integer",
               "enum": [
                 0,
                 1,
                 2,
                 3
               ],
-              "type": "integer",
               "title": "Severity"
             }
           },
@@ -30755,7 +30765,6 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "enum": [
                   0,
@@ -30765,6 +30774,7 @@
                 ],
                 "type": "integer"
               },
+              "type": "array",
               "title": "Severity Exact"
             }
           },
@@ -30775,7 +30785,6 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "enum": [
                   "fixing",
@@ -30784,6 +30793,7 @@
                 ],
                 "type": "string"
               },
+              "type": "array",
               "title": "Activity"
             }
           },
@@ -30820,6 +30830,7 @@
             "name": "sort_by",
             "in": "query",
             "schema": {
+              "type": "string",
               "enum": [
                 "default",
                 "created_at",
@@ -30829,7 +30840,6 @@
                 "trace_count",
                 "severity"
               ],
-              "type": "string",
               "title": "Sort By"
             }
           },
@@ -33180,10 +33190,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Name Like"
             }
           },
@@ -33194,10 +33204,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Email Like"
             }
           },
@@ -33208,10 +33218,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Workspace Name Like"
             }
           },
@@ -33222,10 +33232,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Organization Role Like"
             }
           },
@@ -33236,10 +33246,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Workspace Role Like"
             }
           }
@@ -33462,10 +33472,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Access Policy Ids"
             }
           }
@@ -35924,10 +35934,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           }
@@ -36021,10 +36031,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           }
@@ -36110,10 +36120,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           },
@@ -36236,10 +36246,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           }
@@ -36354,10 +36364,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           }
@@ -36761,7 +36771,6 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "enum": [
                   "ID",
@@ -36812,6 +36821,7 @@
                 ],
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           },
@@ -37284,8 +37294,8 @@
             "name": "page_size",
             "in": "query",
             "schema": {
-              "default": 20,
               "type": "integer",
+              "default": 20,
               "title": "Page Size"
             }
           },
@@ -37303,8 +37313,8 @@
             "name": "limit",
             "in": "query",
             "schema": {
-              "default": 50,
               "type": "integer",
+              "default": 50,
               "title": "Limit"
             }
           },
@@ -37313,8 +37323,8 @@
             "name": "offset",
             "in": "query",
             "schema": {
-              "default": 0,
               "type": "integer",
+              "default": 0,
               "title": "Offset"
             }
           },
@@ -37352,10 +37362,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Label"
             }
           },
@@ -37364,8 +37374,8 @@
             "name": "sort_by",
             "in": "query",
             "schema": {
-              "default": "created_at",
               "type": "string",
+              "default": "created_at",
               "title": "Sort By"
             }
           },
@@ -37374,8 +37384,8 @@
             "name": "sort_order",
             "in": "query",
             "schema": {
-              "default": "desc",
               "type": "string",
+              "default": "desc",
               "title": "Sort Order"
             }
           },
@@ -37384,8 +37394,8 @@
             "name": "sort_direction",
             "in": "query",
             "schema": {
-              "default": "desc",
               "type": "string",
+              "default": "desc",
               "title": "Sort Direction"
             }
           }
@@ -38841,8 +38851,8 @@
             "name": "page_size",
             "in": "query",
             "schema": {
-              "default": 20,
               "type": "integer",
+              "default": 20,
               "title": "Page Size"
             }
           },
@@ -38860,8 +38870,8 @@
             "name": "limit",
             "in": "query",
             "schema": {
-              "default": 50,
               "type": "integer",
+              "default": 50,
               "title": "Limit"
             }
           },
@@ -38870,8 +38880,8 @@
             "name": "offset",
             "in": "query",
             "schema": {
-              "default": 0,
               "type": "integer",
+              "default": 0,
               "title": "Offset"
             }
           },
@@ -38909,10 +38919,10 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "type": "string"
               },
+              "type": "array",
               "title": "Label"
             }
           },
@@ -38921,8 +38931,8 @@
             "name": "sort_by",
             "in": "query",
             "schema": {
-              "default": "created_at",
               "type": "string",
+              "default": "created_at",
               "title": "Sort By"
             }
           },
@@ -38931,8 +38941,8 @@
             "name": "sort_order",
             "in": "query",
             "schema": {
-              "default": "desc",
               "type": "string",
+              "default": "desc",
               "title": "Sort Order"
             }
           },
@@ -38941,8 +38951,8 @@
             "name": "sort_direction",
             "in": "query",
             "schema": {
-              "default": "desc",
               "type": "string",
+              "default": "desc",
               "title": "Sort Direction"
             }
           }
@@ -40876,7 +40886,6 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "enum": [
                   "TURNS",
@@ -40899,6 +40908,7 @@
                 ],
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           },
@@ -41060,10 +41070,10 @@
             "name": "page_size",
             "in": "query",
             "schema": {
-              "maximum": 100,
-              "default": 20,
-              "minimum": 1,
               "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
               "title": "Page Size"
             }
           },
@@ -41089,7 +41099,6 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "enum": [
                   "THREAD_ID",
@@ -41119,6 +41128,7 @@
                 ],
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           }
@@ -41453,7 +41463,6 @@
             "style": "form",
             "explode": true,
             "schema": {
-              "type": "array",
               "items": {
                 "enum": [
                   "ID",
@@ -41504,6 +41513,7 @@
                 ],
                 "type": "string"
               },
+              "type": "array",
               "title": "Selects"
             }
           }
@@ -43447,10 +43457,10 @@
             "name": "limit",
             "in": "query",
             "schema": {
-              "maximum": 100,
-              "default": 50,
-              "minimum": 1,
               "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
               "title": "Limit"
             }
           },
@@ -43458,9 +43468,9 @@
             "name": "offset",
             "in": "query",
             "schema": {
-              "default": 0,
-              "minimum": 0,
               "type": "integer",
+              "minimum": 0,
+              "default": 0,
               "title": "Offset"
             }
           }
@@ -44327,10 +44337,10 @@
             "name": "page_size",
             "in": "query",
             "schema": {
-              "maximum": 100,
-              "default": 20,
-              "minimum": 1,
               "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
               "title": "Page Size"
             }
           },
@@ -47162,6 +47172,13 @@
           "delete_oauth_client",
           "rotate_oauth_client_secret",
           "revoke_oauth_grant",
+          "create_custom_app",
+          "update_custom_app",
+          "delete_custom_app",
+          "bulk_delete_custom_apps",
+          "update_custom_app_share",
+          "update_custom_app_claim",
+          "download_custom_app_source",
           "test_op_generic"
         ],
         "title": "AuditLogOperation",
@@ -61623,6 +61640,28 @@
             "title": "Permissions",
             "default": []
           },
+          "org_role_name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationRoles"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "org_role_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Role Id"
+          },
           "disabled": {
             "type": "boolean",
             "title": "Disabled",
@@ -62173,6 +62212,17 @@
         ],
         "title": "OrganizationPGSchemaSlim",
         "description": "Schema for an organization in postgres for list views."
+      },
+      "OrganizationRoles": {
+        "type": "string",
+        "enum": [
+          "ORGANIZATION_ADMIN",
+          "ORGANIZATION_OPERATOR",
+          "ORGANIZATION_USER",
+          "ORGANIZATION_VIEWER",
+          "ORGANIZATION_RESTRICTED"
+        ],
+        "title": "OrganizationRoles"
       },
       "OrganizationUpdate": {
         "properties": {
@@ -74514,6 +74564,14 @@
             "title": "Alerts",
             "default": []
           },
+          "custom_apps": {
+            "items": {
+              "$ref": "#/components/schemas/Resource"
+            },
+            "type": "array",
+            "title": "Custom Apps",
+            "default": []
+          },
           "dashboards": {
             "items": {
               "$ref": "#/components/schemas/Resource"
@@ -78680,6 +78738,7 @@
           "fleet:write-admin-config",
           "organization:pats:create",
           "organization:read",
+          "organization:read-metadata",
           "organization:manage",
           "organization:manage-model-configs",
           "organization:manage-model-secrets"
@@ -78779,6 +78838,7 @@
           "FleetWriteAdminConfig",
           "OrganizationPATsCreate",
           "OrganizationRead",
+          "OrganizationReadMetadata",
           "OrganizationManage",
           "OrganizationManageModelConfigs",
           "OrganizationManageModelSecrets"
@@ -79052,6 +79112,15 @@
           "allowed_domains"
         ],
         "properties": {
+          "allowed_cidrs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
           "allowed_domains": {
             "type": "array",
             "items": {
@@ -79201,6 +79270,15 @@
       "data_planes.UpdateDataPlaneFirewallSettings": {
         "type": "object",
         "properties": {
+          "allowed_cidrs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
           "allowed_domains": {
             "type": "array",
             "items": {
@@ -79408,16 +79486,44 @@
         "type": "object",
         "properties": {
           "files": {
-            "description": "Files maps path to an Entry (object = create/update/link, null = delete/unlink).",
-            "type": "object",
-            "additionalProperties": {}
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/directory.DirectoryEntryInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": "Paths to create, update, link, delete, or unlink. Use null to delete or unlink an existing path.",
+            "type": "object"
           },
           "parent_commit": {
             "type": "string"
           },
           "skip_webhooks": {
-            "description": "SkipWebhooks, when true, suppresses Context Hub commit webhooks for this\ncommit. Deliberately a plain bool, not the any (bool | []string) shape of\nthe prompt-hub CreateCommitReq.SkipWebhooks: Context Hub v1 has no\nper-webhook filtering, so a bool is the correct shape.",
+            "description": "SkipWebhooks suppresses Context Hub commit webhooks for this commit.",
             "type": "boolean"
+          }
+        },
+        "example": {
+          "files": {
+            "skills/current": {
+              "type": "skill",
+              "repo_handle": "shared-skill",
+              "selector": {
+                "type": "LATEST"
+              }
+            },
+            "agents/pinned": {
+              "type": "agent",
+              "repo_handle": "review-agent",
+              "selector": {
+                "type": "COMMIT",
+                "commit_id": "0198f3ab-7c2d-7def-8a91-23456789abcd"
+              }
+            }
           }
         }
       },
@@ -79428,13 +79534,21 @@
             "type": "string"
           },
           "commit_id": {
+            "format": "uuid",
             "type": "string"
           },
           "files": {
-            "type": "object",
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/directory.DirectoryEntryOutput"
+            },
+            "type": "object"
           }
-        }
+        },
+        "required": [
+          "commit_id",
+          "commit_hash",
+          "files"
+        ]
       },
       "directory.errorResponse": {
         "type": "object",
@@ -79880,8 +79994,17 @@
           "code": {
             "type": "string"
           },
+          "dependencies": {
+            "type": "string"
+          },
           "language": {
             "type": "string"
+          },
+          "workspace_secrets_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -80505,6 +80628,10 @@
         "properties": {
           "batch_ingest_config": {
             "$ref": "#/components/schemas/info.BatchIngestConfig"
+          },
+          "billing_installation_id": {
+            "description": "BillingInstallationID is the persistent per-installation identity for\nself-hosted deployments.",
+            "type": "string"
           },
           "customer_info": {
             "$ref": "#/components/schemas/info.CustomerInfo"
@@ -81799,6 +81926,31 @@
           "member_disabled": {
             "type": "boolean"
           },
+          "org_role_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "org_role_name": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/orgs.OrganizationRole"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "pat_creation_disabled": {
             "type": "boolean"
           },
@@ -81833,6 +81985,23 @@
             "type": "boolean"
           }
         }
+      },
+      "orgs.OrganizationRole": {
+        "type": "string",
+        "enum": [
+          "ORGANIZATION_ADMIN",
+          "ORGANIZATION_OPERATOR",
+          "ORGANIZATION_USER",
+          "ORGANIZATION_VIEWER",
+          "ORGANIZATION_RESTRICTED"
+        ],
+        "x-enum-varnames": [
+          "OrganizationRoleAdmin",
+          "OrganizationRoleOperator",
+          "OrganizationRoleUser",
+          "OrganizationRoleViewer",
+          "OrganizationRoleRestricted"
+        ]
       },
       "orgs.SCIMGroup": {
         "type": "object",
@@ -83815,6 +83984,25 @@
           "name": {
             "type": "string"
           },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "DOCKER_REGISTRY",
+              "HARBOR",
+              "GHCR",
+              "ECR",
+              "GAR",
+              "DOCKER_HUB"
+            ]
+          },
+          "repository_search_mode": {
+            "type": "string",
+            "enum": [
+              "GLOBAL",
+              "SCOPED",
+              "NONE"
+            ]
+          },
           "updated_at": {
             "type": "string"
           },
@@ -85506,6 +85694,251 @@
             "example": "Ada Lovelace"
           }
         }
+      },
+      "directory.LatestSelector": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "LATEST"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "directory.CommitSelector": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "COMMIT"
+            ],
+            "type": "string"
+          },
+          "commit_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "commit_id"
+        ],
+        "type": "object"
+      },
+      "directory.DirectorySelector": {
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "LATEST": "#/components/schemas/directory.LatestSelector",
+            "COMMIT": "#/components/schemas/directory.CommitSelector"
+          }
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/directory.LatestSelector"
+          },
+          {
+            "$ref": "#/components/schemas/directory.CommitSelector"
+          }
+        ]
+      },
+      "directory.AgentEntryInput": {
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "selector",
+            "commit_id"
+          ]
+        },
+        "properties": {
+          "type": {
+            "enum": [
+              "agent"
+            ],
+            "type": "string"
+          },
+          "repo_handle": {
+            "type": "string"
+          },
+          "commit_id": {
+            "deprecated": true,
+            "description": "Deprecated write input. It is accepted for compatibility but ignored for selection, so the link resolves as LATEST. Omit it for LATEST or replace it with selector {\"type\": \"COMMIT\", \"commit_id\": \"<uuid>\"} to pin a commit. commit_id and selector are mutually exclusive.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "selector": {
+            "$ref": "#/components/schemas/directory.DirectorySelector",
+            "description": "How to select the linked commit. Omit this field to use LATEST."
+          }
+        },
+        "required": [
+          "type",
+          "repo_handle"
+        ],
+        "type": "object"
+      },
+      "directory.SkillEntryInput": {
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "selector",
+            "commit_id"
+          ]
+        },
+        "properties": {
+          "type": {
+            "enum": [
+              "skill"
+            ],
+            "type": "string"
+          },
+          "repo_handle": {
+            "type": "string"
+          },
+          "commit_id": {
+            "deprecated": true,
+            "description": "Deprecated write input. It is accepted for compatibility but ignored for selection, so the link resolves as LATEST. Omit it for LATEST or replace it with selector {\"type\": \"COMMIT\", \"commit_id\": \"<uuid>\"} to pin a commit. commit_id and selector are mutually exclusive.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "selector": {
+            "$ref": "#/components/schemas/directory.DirectorySelector",
+            "description": "How to select the linked commit. Omit this field to use LATEST."
+          }
+        },
+        "required": [
+          "type",
+          "repo_handle"
+        ],
+        "type": "object"
+      },
+      "directory.FileEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "file"
+            ],
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "content"
+        ],
+        "type": "object"
+      },
+      "directory.DirectoryEntryInput": {
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "file": "#/components/schemas/directory.FileEntry",
+            "agent": "#/components/schemas/directory.AgentEntryInput",
+            "skill": "#/components/schemas/directory.SkillEntryInput"
+          }
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/directory.FileEntry"
+          },
+          {
+            "$ref": "#/components/schemas/directory.AgentEntryInput"
+          },
+          {
+            "$ref": "#/components/schemas/directory.SkillEntryInput"
+          }
+        ]
+      },
+      "directory.AgentEntryOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "agent"
+            ],
+            "type": "string"
+          },
+          "repo_handle": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "commit_hash": {
+            "type": "string"
+          },
+          "selector": {
+            "$ref": "#/components/schemas/directory.DirectorySelector",
+            "description": "The authored selection policy for this linked directory."
+          }
+        },
+        "required": [
+          "type",
+          "repo_handle",
+          "owner",
+          "commit_hash"
+        ],
+        "type": "object"
+      },
+      "directory.SkillEntryOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "skill"
+            ],
+            "type": "string"
+          },
+          "repo_handle": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "commit_hash": {
+            "type": "string"
+          },
+          "selector": {
+            "$ref": "#/components/schemas/directory.DirectorySelector",
+            "description": "The authored selection policy for this linked directory."
+          }
+        },
+        "required": [
+          "type",
+          "repo_handle",
+          "owner",
+          "commit_hash"
+        ],
+        "type": "object"
+      },
+      "directory.DirectoryEntryOutput": {
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "file": "#/components/schemas/directory.FileEntry",
+            "agent": "#/components/schemas/directory.AgentEntryOutput",
+            "skill": "#/components/schemas/directory.SkillEntryOutput"
+          }
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/directory.FileEntry"
+          },
+          {
+            "$ref": "#/components/schemas/directory.AgentEntryOutput"
+          },
+          {
+            "$ref": "#/components/schemas/directory.SkillEntryOutput"
+          }
+        ]
       },
       "sandboxapi.S3BucketMountSpec": {
         "type": "object",
